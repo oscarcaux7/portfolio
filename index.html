@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oscar Caux · Embedded systems, computer vision and AI</title>
-<meta name="description" content="Oscar Caux, engineering student at ESILV, looking for a 5th-year internship in AI, embedded systems and computer vision. Camera T-1, an event-camera reproduction and browser-native experiments.">
+<meta name="description" content="Oscar Caux, engineering student at ESILV, looking for a 5th-year internship in AI, embedded systems and computer vision. SkyMonitor, Camera T-1, an event-camera reproduction and browser-native experiments.">
 <meta name="theme-color" content="#F3F0E8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1917'/%3E%3Crect x='8' y='8' width='7' height='7' fill='%23D6452B'/%3E%3Crect x='17' y='17' width='7' height='7' fill='%232D5BD0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -82,12 +82,20 @@
   <div class="section-head">
     <span class="mono kicker">Index</span>
     <h2 class="display h2">Selected work</h2>
-    <span class="mono muted">07 projects · 2024 / 2026</span>
+    <span class="mono muted">08 projects · 2024 / 2026</span>
   </div>
 
   <ol class="index" id="index">
-    <li><a href="#t1" data-snd data-preview="assets/montage.webp">
+    <li><a href="#sky" data-snd data-preview="assets/sky-fisheye.webp">
       <span class="i-num mono">01</span>
+      <span class="i-thumb"><img src="assets/sky-fisheye.webp" alt="SkyMonitor preview" loading="lazy"></span>
+      <span class="i-title">SkyMonitor <em>spotting fake aircraft</em></span>
+      <span class="i-tag mono">Research · Security</span>
+      <span class="i-stack mono">Python · YOLO · ADS-B · Jetson</span>
+      <span class="i-badge mono ghost">In progress</span>
+    </a></li>
+    <li><a href="#t1" data-snd data-preview="assets/montage.webp">
+      <span class="i-num mono">02</span>
       <span class="i-thumb"><img src="assets/montage.webp" alt="Camera T-1 preview" loading="lazy"></span>
       <span class="i-title">Camera T-1 <em>tangible geo-archival exploration</em></span>
       <span class="i-tag mono">HCI · Hardware</span>
@@ -95,7 +103,7 @@
       <span class="i-badge mono">CHI 2026</span>
     </a></li>
     <li><a href="#r2e" data-snd data-preview="assets/pi-zero-setup.webp">
-      <span class="i-num mono">02</span>
+      <span class="i-num mono">03</span>
       <span class="i-thumb"><img src="assets/pi-zero-setup.webp" alt="Raw2Event preview" loading="lazy"></span>
       <span class="i-title">Raw2Event <em>research paper reproduced on a Pi Zero</em></span>
       <span class="i-tag mono">Reproduction · Vision</span>
@@ -103,7 +111,7 @@
       <span class="i-badge mono ghost">Reproduction</span>
     </a></li>
     <li><a href="#lab-music" data-snd data-preview="assets/music-map-poster.webp?v=2">
-      <span class="i-num mono">03</span>
+      <span class="i-num mono">04</span>
       <span class="i-thumb"><img src="assets/music-map-poster.webp?v=2" alt="Music map preview" loading="lazy"></span>
       <span class="i-title">The map of my plays <em>my listening, as a spiral</em></span>
       <span class="i-tag mono">Data viz · Live</span>
@@ -111,7 +119,7 @@
       <span class="i-badge mono">Featured</span>
     </a></li>
     <li><a href="#lab-mnist" data-snd data-preview="assets/mnist_img.webp">
-      <span class="i-num mono">04</span>
+      <span class="i-num mono">05</span>
       <span class="i-thumb"><img src="assets/mnist_img.webp" alt="TinyGrad MNIST preview" loading="lazy"></span>
       <span class="i-title">TinyGrad MNIST <em>in-browser inference</em></span>
       <span class="i-tag mono">Lab · ML</span>
@@ -119,7 +127,7 @@
       <span class="i-badge mono ghost">Live demo</span>
     </a></li>
     <li><a href="#lab-rag" data-snd data-preview="assets/synapse.webp?v=2">
-      <span class="i-num mono">05</span>
+      <span class="i-num mono">06</span>
       <span class="i-thumb"><img src="assets/synapse.webp?v=2" alt="Synapse preview" loading="lazy"></span>
       <span class="i-title">Synapse <em>browser-native RAG engine</em></span>
       <span class="i-tag mono">Lab · AI</span>
@@ -127,7 +135,7 @@
       <span class="i-badge mono ghost">Live demo</span>
     </a></li>
     <li><a href="#lab-ray" data-snd data-preview="assets/scene2.webp">
-      <span class="i-num mono">06</span>
+      <span class="i-num mono">07</span>
       <span class="i-thumb"><img src="assets/scene2.webp" alt="Ray-marching editor preview" loading="lazy"></span>
       <span class="i-title">Ray-marching editor <em>SDF scenes on the GPU</em></span>
       <span class="i-tag mono">Lab · Graphics</span>
@@ -135,7 +143,7 @@
       <span class="i-badge mono ghost">Live demo</span>
     </a></li>
     <li><a href="#lab-ift" data-snd data-preview="assets/ift-order.webp">
-      <span class="i-num mono">07</span>
+      <span class="i-num mono">08</span>
       <span class="i-thumb"><img src="assets/ift-order.webp" alt="IFT Order preview" loading="lazy"></span>
       <span class="i-title">IFT Order <em>lab purchasing app</em></span>
       <span class="i-tag mono">Web app · IFT</span>
@@ -146,11 +154,143 @@
   <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
 </section>
 
-<!-- ============ CHAPTER 01 · CAMERA T-1 ============ -->
+<!-- ============ CHAPTER 01 · SKYMONITOR ============ -->
+<section id="sky" class="chapter">
+  <div class="wrap">
+    <div class="chapter-head" data-reveal>
+      <span class="mono kicker">Chapter 01 · Research collaboration · Aviation security</span>
+      <h2 class="display h1">SkyMonitor</h2>
+      <p class="sub">An all-sky camera that names the aircraft flying overhead. My part: attacking it with fake aircraft to find out what the camera can prove.</p>
+    </div>
+
+    <dl class="meta-strip mono" data-reveal>
+      <div><dt>Type</dt><dd>Research project · Computer vision &amp; security</dd></div>
+      <div><dt>Led by</dt><dd>Yiru Zhang</dd></div>
+      <div><dt>Year</dt><dd>2026 / 27</dd></div>
+      <div><dt>Status</dt><dd><span class="pill pill-off">In progress · Project 2</span></dd></div>
+    </dl>
+
+    <div class="callout" data-reveal>
+      <div class="callout-badge mono"><span class="dot off"></span> Collaboration · I work on one part of the project</div>
+      <p>SkyMonitor is <strong>Yiru Zhang’s research project</strong>. The station, its detectors and its daily self-calibration were built before I arrived. In November 2026 I joined as one of two students, each with one project in the same area: <strong>can we trust what aircraft broadcast?</strong> Project 1 puts a GNSS receiver on every node, for a precise clock and to notice jamming. <strong>Mine is Project 2: can the camera catch a fake aircraft?</strong></p>
+      <div class="callout-links">
+        <a class="btn solid" href="https://leonard-de-vinci.github.io/distributed-sky-monitor/" target="_blank" rel="noopener" data-snd>Project site ↗</a>
+      </div>
+    </div>
+
+    <div class="stats" data-reveal>
+      <div class="stat"><span class="mono kicker">High flights found</span><b class="display accent"><span data-count="89">89</span> %</b><span class="mono muted small">ADS-B-guided contrail search</span></div>
+      <div class="stat"><span class="mono kicker">Pointing error</span><b class="display">0.46°</b><span class="mono muted small">median, after self-calibration</span></div>
+      <div class="stat"><span class="mono kicker">Low traffic found</span><b class="display"><span data-count="34">34</span> %</b><span class="mono muted small">stock aircraft detector</span></div>
+      <div class="stat"><span class="mono kicker">Authentication in ADS-B</span><b class="display strike">none</b><span class="mono muted small">anyone can broadcast a plane</span></div>
+    </div>
+    <p class="mono muted small sky-src">Station figures from the project site (14 Nov 2026; calibration 23–24 Nov 2026). The work on this page is in progress, so it shows no result of mine yet.</p>
+
+    <div class="grid-2 prose-row">
+      <div data-reveal>
+        <h3 class="mono kicker">The station</h3>
+        <p class="lead">A fisheye camera watches the whole sky above Conflans-Sainte-Honorine and an antenna listens to aircraft radio on 1090 MHz.</p>
+        <p>A <b>Jetson Orin Nano</b> runs the detectors on site: <b>YOLO</b> for aircraft, a <b>U-Net</b> for contrails, and a search that follows each aircraft’s broadcast path to find trails too faint to see. Every night the camera fits its own orientation from the sun and from the aircraft it saw. A Raspberry Pi is the second station, for stereo. The goal is to say which flight made each contrail, because contrail cirrus is one of aviation’s largest effects on climate.</p>
+      </div>
+      <div data-reveal style="--d:.1s">
+        <h3 class="mono kicker">My part · Project 2</h3>
+        <p class="lead">ADS-B has no authentication. Anyone with a transmitter can announce an aircraft that does not exist.</p>
+        <p>Today’s defences use radio: arrival time, signal strength, Doppler. Checking with a camera is barely studied, yet SkyMonitor already knows where each aircraft should appear in the image. I build an <b>attack generator</b> that edits recorded ADS-B in software (a ghost aircraft, a shifted one, a deleted one, and a slow drift I added), and a <b>checker</b> that gives each aircraft a verdict with a confidence score. The hard part: the camera misses many real aircraft, so <b>“not seen” does not mean “fake”</b>.</p>
+      </div>
+    </div>
+
+    <div class="pipe-block" data-reveal>
+      <span class="mono kicker">The checker · From a recorded broadcast to a verdict</span>
+      <p class="pipe-intro">The existing pipeline already projects each broadcast aircraft into the image and matches it with what the detectors found. I add the two steps in colour: the attacks going in, and a verdict that knows when the camera could not have seen anything.</p>
+      <div class="pipe pipe-5">
+        <div class="node"><span class="mono n">01</span><b>Recorded ADS-B</b><span>The messages saved with each clip: who says they are where, and when</span></div>
+        <div class="wire"><i></i></div>
+        <div class="node accent"><span class="mono n">02 · mine</span><b>Attack generator</b><span>Adds a ghost, shifts, deletes or slowly drifts an aircraft, and writes what it did</span></div>
+        <div class="wire"><i></i></div>
+        <div class="node"><span class="mono n">03</span><b>Projection</b><span>The day’s camera pose says where each claimed aircraft should appear</span></div>
+        <div class="wire"><i></i></div>
+        <div class="node"><span class="mono n">04</span><b>Association</b><span>Each claim is matched with YOLO tracks, contrail streaks and the guided search</span></div>
+        <div class="wire"><i></i></div>
+        <div class="node accent"><span class="mono n">05 · mine</span><b>Checker</b><span>Seen, not seen, not claimed, or unverifiable, weighted by the chance it was visible</span></div>
+      </div>
+    </div>
+
+    <div class="lab-demo sky-demo" data-reveal id="sky-demo">
+      <div class="demo-top">
+        <div>
+          <span class="mono kicker">Interactive simulation · My project, simplified · built for this page</span>
+          <h3 class="display h3">Can the camera catch a fake aircraft?</h3>
+          <p class="demo-copy">The disc is the sky seen from below, as the fisheye camera sees it. Circles are what aircraft broadcast; a dot means the camera saw something there. Choose an attack and watch the checker’s verdicts. Then turn on the targeted attacker: a ghost hidden in the cloud cannot be disproved.</p>
+        </div>
+        <div class="road-actions mono">
+          <div class="seg" role="radiogroup" aria-label="Attack">
+            <button data-attack="none" aria-selected="true" data-snd>None</button>
+            <button data-attack="ghost" data-snd>Ghost</button>
+            <button data-attack="shift" data-snd>Shift</button>
+            <button data-attack="delete" data-snd>Delete</button>
+            <button data-attack="drift" data-snd>Drift</button>
+          </div>
+          <button class="btn" id="sky-target" aria-pressed="false" data-snd>Targeted attacker: off</button>
+        </div>
+      </div>
+
+      <div class="stats sky-score" aria-live="polite">
+        <div class="stat"><span class="mono kicker"><i class="sw ok"></i>Claimed and seen</span><b class="display" data-sky="ok">…</b></div>
+        <div class="stat"><span class="mono kicker"><i class="sw alarm"></i>Claimed, not seen</span><b class="display" data-sky="alarm">…</b></div>
+        <div class="stat"><span class="mono kicker"><i class="sw unclaimed"></i>Seen, not claimed</span><b class="display" data-sky="unclaimed">…</b></div>
+        <div class="stat"><span class="mono kicker"><i class="sw unk"></i>Unverifiable</span><b class="display" data-sky="unk">…</b><span class="mono muted small" data-sky="cov">…</span></div>
+      </div>
+
+      <canvas class="sky-cv" id="sky-cv" aria-label="Fisheye view of the sky with broadcast aircraft positions, camera detections, a cloud and the checker’s verdict for each aircraft"></canvas>
+      <div class="road-verdict" id="sky-verdict" aria-live="polite"></div>
+      <p class="mono muted small road-note">Illustrative model, not the real checker. Here an aircraft counts as visible when it is above 15° elevation, outside the cloud and high enough to leave a contrail (above 25,000 ft). On the real station on 14 November, YOLO named no aircraft below 25,000 ft, which is why low flights come out as unverifiable. No signal is ever transmitted: every attack is injected in software into recorded data.</p>
+    </div>
+
+    <div class="grid-2 media-row" data-reveal>
+      <div class="gallery">
+        <figure class="card-fig">
+          <img src="assets/sky-fisheye.webp" alt="Fisheye image of a clear blue sky, a circle with trees masked out in black at the edges and two thin contrails" width="720" height="720" loading="lazy">
+          <figcaption class="mono">Fig. 1 · The whole sky from the Conflans station, with the ground masked out.</figcaption>
+        </figure>
+        <figure class="card-fig">
+          <img src="assets/sky-association.webp?v=2" alt="Crop of a sky image: a small circle labelled 3C4B4B plus contrail at the head of a red line, and a second red line that no aircraft claims" width="480" height="360" loading="lazy">
+          <figcaption class="mono">Fig. 2 · The circle is where ADS-B puts aircraft 3C4B4B. The trail starting at it gets its name; the other one stays unnamed.</figcaption>
+        </figure>
+        <figure class="card-fig span-2 natural">
+          <img src="assets/sky-contrail.webp?v=2" alt="Left: a faint contrail with the aircraft’s predicted path as dots. Right: frames stacked along that path, with the trail head circled" width="848" height="352" loading="lazy">
+          <figcaption class="mono">Fig. 3 · A cruise flight visible only through its contrail. Stacking frames along the broadcast path finds trails too faint for the eye. Images: SkyMonitor station data.</figcaption>
+        </figure>
+      </div>
+      <div class="specs">
+        <span class="mono kicker">Specifications</span>
+        <table>
+          <tr><th>Lead</th><td>Yiru Zhang</td></tr>
+          <tr><th>My part</th><td>Project 2: attack generator, checker, visibility model, evaluation</td></tr>
+          <tr><th>Station</th><td>Jetson Orin Nano · Raspberry Pi · fisheye camera 3280×2464</td></tr>
+          <tr><th>Radio</th><td>RTL-SDR receiver · ADS-B on 1090 MHz</td></tr>
+          <tr><th>Detectors</th><td>YOLO11n on TensorRT · contrail U-Net · ADS-B-guided search</td></tr>
+          <tr><th>Software</th><td>Python · camera geometry · statistics</td></tr>
+          <tr><th>Ground rule</th><td>Never transmit on 1090 MHz: attacks are injected in software only</td></tr>
+        </table>
+        <a class="btn" href="https://leonard-de-vinci.github.io/distributed-sky-monitor/" target="_blank" rel="noopener" data-snd>Project site <span aria-hidden="true">↗</span></a>
+        <p class="mono muted small">The code is in a private research repository.</p>
+      </div>
+    </div>
+
+    <div class="next-row" data-reveal>
+      <a href="#t1" class="btn solid next-btn" data-snd>
+        <span class="next-kicker">Next project</span><span>Camera T-1</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v10m0 0l4-4m-4 4L4 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 02 · CAMERA T-1 ============ -->
 <section id="t1" class="chapter">
   <div class="wrap">
     <div class="chapter-head has-model" data-reveal>
-      <span class="mono kicker">Chapter 01 · Situated archival camera</span>
+      <span class="mono kicker">Chapter 02 · Situated archival camera</span>
       <h2 class="display h1">Camera T-1</h2>
       <p class="sub">A handheld camera that retrieves archival photographs of the exact place where you stand.</p>
       <div class="t1-model" id="t1-model" aria-hidden="true"><canvas></canvas></div>
@@ -176,7 +316,7 @@
 
   <figure class="bleed" data-reveal>
     <div class="parallax"><img src="assets/montage.webp" alt="Camera T-1 held up in front of the Bourse de Commerce in Paris, its screen showing an archival photograph of the same building" width="1400" height="1050"></div>
-    <figcaption class="wrap mono">Fig. 1 · Bourse de Commerce, Paris. The present view in front, the archival photograph of the same spot on screen.</figcaption>
+    <figcaption class="wrap mono">Fig. 4 · Bourse de Commerce, Paris. The present view in front, the archival photograph of the same spot on screen.</figcaption>
   </figure>
 
   <div class="wrap">
@@ -210,18 +350,18 @@
 
     <figure class="card-fig wide" data-reveal>
       <img src="assets/t1-concept.webp" alt="Camera T-1 3D render next to two photographs of the Eiffel Tower from the same viewpoint: Henry Roger, September 1888, during construction, and Nicolai Wolpert, 26 January 2017" width="1400" height="677" loading="lazy">
-      <figcaption class="mono">Fig. 2 · Same viewpoint, two dates. Eiffel Tower in 1888 (Henry Roger) and in 2017 (Nicolai Wolpert).</figcaption>
+      <figcaption class="mono">Fig. 5 · Same viewpoint, two dates. Eiffel Tower in 1888 (Henry Roger) and in 2017 (Nicolai Wolpert).</figcaption>
     </figure>
 
     <div class="grid-2 media-row" data-reveal>
       <div class="gallery square">
         <figure class="card-fig">
           <img src="assets/t1-demo.webp" alt="Animated Camera T-1 interface graphic" width="360" height="360" loading="lazy">
-          <figcaption class="mono">Fig. 3 · On-device interface and year selection.</figcaption>
+          <figcaption class="mono">Fig. 6 · On-device interface and year selection.</figcaption>
         </figure>
         <figure class="card-fig">
           <img src="assets/appareil.webp" alt="The white 3D-printed Camera T-1 enclosure held in one hand" width="1000" height="1000" loading="lazy">
-          <figcaption class="mono">Fig. 4 · 3D-printed enclosure with rotary controls.</figcaption>
+          <figcaption class="mono">Fig. 7 · 3D-printed enclosure with rotary controls.</figcaption>
         </figure>
       </div>
       <div class="specs">
@@ -248,11 +388,11 @@
   </div>
 </section>
 
-<!-- ============ CHAPTER 02 · RAW2EVENT ============ -->
+<!-- ============ CHAPTER 03 · RAW2EVENT ============ -->
 <section id="r2e" class="chapter">
   <div class="wrap">
     <div class="chapter-head" data-reveal>
-      <span class="mono kicker">Chapter 02 · Reproduction of a research paper</span>
+      <span class="mono kicker">Chapter 03 · Reproduction of a research paper</span>
       <h2 class="display h1">Raw2Event</h2>
       <p class="sub">My reproduction, on a Raspberry Pi Zero, of a paper that turns a standard camera into an event camera.</p>
     </div>
@@ -398,18 +538,18 @@
 
     <figure class="card-fig wide" data-reveal>
       <img src="assets/space_time_cube.webp" alt="Space-time cube of an .aedat4 recording, followed by seven 30 ms time slices showing red ON and blue OFF events" width="1800" height="1012" loading="lazy">
-      <figcaption class="mono">Fig. 5 · From the paper. Space-time cube of an .aedat4 recording, sliced into 30 ms windows. Red: ON events · Blue: OFF events.</figcaption>
+      <figcaption class="mono">Fig. 8 · From the paper. Space-time cube of an .aedat4 recording, sliced into 30 ms windows. Red: ON events · Blue: OFF events.</figcaption>
     </figure>
 
     <div class="grid-2 media-row" data-reveal>
       <div class="gallery">
         <figure class="card-fig">
           <img src="assets/raw2event.webp" alt="Test rig: a DAVIS346 event camera in a 3D-printed mount above a Raspberry Pi Camera Module 3" width="958" height="788" loading="lazy">
-          <figcaption class="mono">Fig. 6 · From the paper. Calibration rig, with the DAVIS346 reference camera above the Camera Module 3.</figcaption>
+          <figcaption class="mono">Fig. 9 · From the paper. Calibration rig, with the DAVIS346 reference camera above the Camera Module 3.</figcaption>
         </figure>
         <figure class="card-fig">
           <img src="assets/pi-zero-setup.webp" alt="Raspberry Pi Zero connected to a Raspberry Pi Camera Module 3 by a ribbon cable" width="760" height="730" loading="lazy">
-          <figcaption class="mono">Fig. 7 · My setup. Raspberry Pi Zero and Camera Module 3.</figcaption>
+          <figcaption class="mono">Fig. 10 · My setup. Raspberry Pi Zero and Camera Module 3.</figcaption>
         </figure>
         <a class="yt span-2" href="https://www.youtube.com/watch?v=aEC-xKLxYVY" target="_blank" rel="noopener" data-id="aEC-xKLxYVY" data-title="Ma vision neuromorphique, Oscar Caux" data-snd aria-label="Play the video “Ma vision neuromorphique”">
           <img src="https://i.ytimg.com/vi/aEC-xKLxYVY/hqdefault.jpg" alt="" loading="lazy">
@@ -638,7 +778,7 @@
 <!-- Floating Next Navigation -->
 <nav class="floating-nav" id="floating-nav" aria-label="Jump to next section">
   <button class="floating-next-btn" id="floating-next-btn" data-snd title="Go to next section">
-    <span class="floating-text"><span class="next-kicker">Next</span><strong id="floating-next-label">Camera T-1</strong></span>
+    <span class="floating-text"><span class="next-kicker">Next</span><strong id="floating-next-label">SkyMonitor</strong></span>
     <span class="floating-icon" aria-hidden="true">
       <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2v10m0 0l4-4m-4 4L4 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     </span>
@@ -648,6 +788,6 @@
 </main>
 
 <div class="toast mono" id="toast" role="status"></div>
-<script src="main.js?v=23"></script>
+<script src="main.js?v=25"></script>
 </body>
 </html>

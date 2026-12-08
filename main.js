@@ -133,7 +133,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   const navLinks = $$('.nav-links a');
-  const sectionFor = { work: 'work', t1: 'work', r2e: 'work', lab: 'lab', about: 'about', contact: 'contact' };
+  const sectionFor = { work: 'work', sky: 'work', t1: 'work', r2e: 'work', lab: 'lab', about: 'about', contact: 'contact' };
   const secObs = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) {
       const key = sectionFor[en.target.id];
@@ -647,6 +647,181 @@
   })();
 
 
+  /* ---------- SkyMonitor: attack the broadcasts, watch the checker ----------
+     Illustrative model of Project 2. The disc is the fisheye view of the sky
+     (centre = zenith, rim = horizon). Real aircraft fly straight lines; what
+     they broadcast (claims) can be attacked; the camera "sees" an aircraft when
+     it is above 15°, outside the cloud and high enough to leave a contrail. */
+  (function skyDemo() {
+    const cv = $('#sky-cv'); if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const GATE = 0.075, CLOUD = { x: -0.36, y: 0.34, r: 0.3 }, SUN = { x: 0.52, y: -0.5 };
+    const planes = [
+      { id: 'A', fl: 54, a: [-0.72, -0.18], b: [0.24, -0.66], v: 0.055, p: 0.35 },
+      { id: 'B', fl: 298, a: [-0.7, 0.58], b: [0.62, 0.02], v: 0.05, p: 0.1 },
+      { id: 'C', fl: 369, a: [0.66, -0.52], b: [-0.22, 0.64], v: 0.06, p: 0.3 },
+      { id: 'D', fl: 370, a: [-0.08, -0.82], b: [0.3, 0.78], v: 0.045, p: 0.55 },
+      { id: 'E', fl: 370, a: [-0.62, 0.12], b: [-0.12, 0.66], v: 0.04, p: 0.2 },
+      { id: 'F', fl: 410, a: [0.78, 0.3], b: [-0.02, -0.72], v: 0.05, p: 0.05 },
+      { id: 'G', fl: 70, a: [0.18, 0.74], b: [0.74, -0.04], v: 0.06, p: 0.6 },
+    ];
+    const ATT = { shift: 'D', delete: 'C', drift: 'F' };
+    let attack = 'none', targeted = false, tAttack = 0, clock = 4;
+
+    const lerp = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    const elev = (p) => 90 * (1 - Math.min(1, Math.hypot(p[0], p[1])));
+    const inCloud = (p) => dist(p, [CLOUD.x, CLOUD.y]) < CLOUD.r;
+    // chance that a REAL aircraft at this place would be seen by the camera
+    const pVisible = (p, fl) => (elev(p) < 15 || inCloud(p)) ? 0.05 : fl >= 250 ? 0.9 : 0.3;
+
+    function state(t) {
+      const real = planes.map(pl => {
+        const f = (pl.p + t * pl.v) % 1;
+        const pos = lerp(pl.a, pl.b, f), dir = [pl.b[0] - pl.a[0], pl.b[1] - pl.a[1]];
+        return { ...pl, f, pos, dir, fade: Math.min(1, f / 0.06, (1 - f) / 0.06) };
+      });
+      const target = attack === 'ghost' || attack === 'none' ? null : targeted ? 'A' : ATT[attack];
+      const claims = [];
+      for (const r of real) {
+        if (attack === 'delete' && r.id === target) continue;
+        let pos = r.pos;
+        if (attack === 'shift' && r.id === target) { const n = Math.hypot(r.pos[0], r.pos[1]) || 1; pos = [r.pos[0] - r.pos[0] / n * 0.22, r.pos[1] - r.pos[1] / n * 0.22]; } // towards the zenith, into clear sky
+        if (attack === 'drift' && r.id === target) { const k = Math.min(1, (t - tAttack) / 9) * 0.3; pos = [r.pos[0] - k * 0.6, r.pos[1] + k * 0.8]; }
+        claims.push({ id: r.id, fl: r.fl, pos, fade: r.fade, hit: r.id === target });
+      }
+      if (attack === 'ghost') {
+        const f = (t * 0.05) % 1;
+        const pos = targeted ? lerp([-0.46, 0.24], [-0.24, 0.46], 0.5 + 0.5 * Math.sin(f * Math.PI * 2)) : lerp([0.55, 0.45], [-0.3, -0.55], f);
+        claims.push({ id: 'X', fl: 360, pos, fade: targeted ? 1 : Math.min(1, f / 0.06, (1 - f) / 0.06), hit: true, ghost: true });
+      }
+      // the camera: only real aircraft it can actually see
+      const dets = real.filter(r => pVisible(r.pos, r.fl) > 0.5).map(r => ({ pos: r.pos, used: false }));
+      for (const c of claims) {
+        let best = null, bd = GATE;
+        for (const d of dets) if (!d.used) { const dd = dist(c.pos, d.pos); if (dd < bd) { bd = dd; best = d; } }
+        if (best) { best.used = true; c.v = 'ok'; }
+        else c.v = pVisible(c.pos, c.fl) > 0.5 ? 'alarm' : 'unk';
+      }
+      return { real, claims, dets };
+    }
+
+    const out = (k) => $(`[data-sky="${k}"]`, cv.parentElement);
+    const verdictEl = $('#sky-verdict');
+    const TEXT = {
+      none: [tr('No attack. Every high aircraft in clear sky is confirmed by the camera. Low aircraft and those in the cloud are not alarms: the checker says it cannot tell.', ''), null],
+      ghost: [tr('A <strong>ghost</strong> is announced in clear sky at cruise altitude. A real aircraft there would leave a visible trail, and the camera sees nothing: <strong>claimed, not seen</strong>. Caught.', ''),
+        tr('The ghost is announced <strong>inside the cloud</strong>. No camera could see a real aircraft there, so the checker can only answer <strong>unverifiable</strong>. A camera can contradict a broadcast, never prove it true.', '')],
+      shift: [tr('A real aircraft is announced about 4 km from where it flies. Two flags at once: <strong>claimed, not seen</strong> at the false position, <strong>seen, not claimed</strong> at the real one.', ''),
+        tr('The attacker shifts a <strong>low aircraft</strong>, which the camera cannot see anyway. Nothing contradicts the false position: <strong>unverifiable</strong>.', '')],
+      delete: [tr('A real aircraft vanishes from the broadcasts while the camera still sees it: <strong>seen, not claimed</strong>. Aircraft without ADS-B, birds and drones give the same verdict, so the strong signal is a track that was claimed, then dropped.', ''),
+        tr('A <strong>low aircraft</strong> is deleted. The camera never saw it, so nothing changes: the deletion goes unnoticed.', '')],
+      drift: [tr('The position slides slowly. While the offset stays inside the circle (the error the checker allows for the camera pose), the claim still matches. Once it grows past it, the alarm fires. Radio-only detectors find slow drifts the hardest.', ''),
+        tr('The drift is applied to a <strong>low aircraft</strong>: it is never seen, so it stays <strong>unverifiable</strong> however far it drifts.', '')],
+    };
+    function syncText() {
+      const [plain, tgt] = TEXT[attack];
+      verdictEl.innerHTML = targeted && tgt ? tgt : (targeted && !tgt ? plain + ' ' + tr('Pick an attack to see what the targeted attacker does.', '') : plain);
+      verdictEl.classList.add('show');
+    }
+    $$('[data-attack]', cv.parentElement).forEach(b => b.addEventListener('click', () => {
+      attack = b.dataset.attack; tAttack = clock;
+      $$('[data-attack]', cv.parentElement).forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      syncText(); if (reduced) draw();
+    }));
+    const tBtn = $('#sky-target');
+    tBtn.addEventListener('click', () => {
+      targeted = !targeted; tAttack = clock;
+      tBtn.setAttribute('aria-pressed', String(targeted));
+      tBtn.textContent = targeted ? tr('Targeted attacker: on', '') : tr('Targeted attacker: off', '');
+      syncText(); if (reduced) draw();
+    });
+    syncText();
+
+    let lastCounts = '';
+    function draw() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      const W = cv.width, H = cv.height, side = W / H > 1.25, fs = 11 * dpr;
+      const R = side ? H * 0.44 : Math.min(W * 0.44, H * 0.31);
+      const cx = side ? H * 0.5 + 8 * dpr : W / 2, cy = side ? H / 2 : R + 22 * dpr;
+      const P = (p) => [cx + p[0] * R, cy + p[1] * R];
+      const { real, claims, dets } = state(clock);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = `500 ${fs}px "Geist Mono", ui-monospace, monospace`;
+      // sky disc, blind ring below 15°, elevation rings
+      ctx.fillStyle = palette.bg2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.arc(cx, cy, R * (75 / 90), 0, 7, true); ctx.clip();
+      ctx.strokeStyle = palette.line; ctx.lineWidth = dpr;
+      for (let k = -R; k < R * 2; k += 7 * dpr) { ctx.beginPath(); ctx.moveTo(cx - R + k, cy - R); ctx.lineTo(cx - R + k - R, cy + R); ctx.stroke(); }
+      ctx.restore();
+      ctx.setLineDash([3 * dpr, 4 * dpr]); ctx.strokeStyle = palette.line;
+      for (const e of [30, 60]) { ctx.beginPath(); ctx.arc(cx, cy, R * (90 - e) / 90, 0, 7); ctx.stroke(); }
+      ctx.setLineDash([]); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+      ctx.fillStyle = palette.ink3; ctx.textAlign = 'center';
+      ctx.fillText('N', cx, cy - R - 6 * dpr); ctx.fillText('S', cx, cy + R + 14 * dpr);
+      ctx.fillText('60°', cx, cy - R / 3 + 13 * dpr); ctx.fillText('30°', cx, cy - R * 2 / 3 + 13 * dpr);
+      ctx.fillText(tr('below 15°', 'sous 15°'), cx, cy - R + 13 * dpr);
+      // sun and cloud
+      const [sx, sy] = P([SUN.x, SUN.y]);
+      ctx.strokeStyle = palette.ink3; ctx.lineWidth = 1.5 * dpr; ctx.beginPath(); ctx.arc(sx, sy, 7 * dpr, 0, 7); ctx.stroke();
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.beginPath(); ctx.moveTo(sx + Math.cos(a) * 10 * dpr, sy + Math.sin(a) * 10 * dpr); ctx.lineTo(sx + Math.cos(a) * 14 * dpr, sy + Math.sin(a) * 14 * dpr); ctx.stroke(); }
+      const [ccx, ccy] = P([CLOUD.x, CLOUD.y]);
+      ctx.fillStyle = palette.ink3; ctx.globalAlpha = 0.2;
+      for (const [dx, dy, rr] of [[0, 0, 0.62], [-0.42, 0.2, 0.5], [0.4, 0.22, 0.5], [0.1, -0.38, 0.5], [-0.25, -0.3, 0.42], [0.3, 0.55, 0.38]]) { ctx.beginPath(); ctx.arc(ccx + dx * CLOUD.r * R, ccy + dy * CLOUD.r * R, rr * CLOUD.r * R, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1; ctx.fillStyle = palette.ink3; ctx.fillText(tr('cloud', 'nuage'), ccx, ccy + 4 * dpr);
+      // what the camera sees: contrails behind high aircraft, a dot for each detection
+      for (const r of real) if (pVisible(r.pos, r.fl) > 0.5) {
+        const [x, y] = P(r.pos), [bx, by] = P([r.pos[0] - r.dir[0] * 0.22, r.pos[1] - r.dir[1] * 0.22]);
+        const g = ctx.createLinearGradient(x, y, bx, by); g.addColorStop(0, palette.ink); g.addColorStop(1, 'transparent');
+        ctx.strokeStyle = g; ctx.globalAlpha = 0.45 * r.fade; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      for (const d of dets) {
+        const [x, y] = P(d.pos);
+        ctx.fillStyle = d.used ? palette.ink : palette.off; ctx.beginPath(); ctx.arc(x, y, (d.used ? 3.5 : 5) * dpr, 0, 7); ctx.fill();
+        if (!d.used) { ctx.strokeStyle = palette.off; ctx.lineWidth = 1.5 * dpr; ctx.strokeRect(x - 9 * dpr, y - 9 * dpr, 18 * dpr, 18 * dpr); }
+      }
+      // what is broadcast: one circle per claim, its size is the matching gate
+      const pulse = 0.7 + 0.3 * Math.sin(performance.now() / 180);
+      for (const c of claims) {
+        const [x, y] = P(c.pos), col = c.v === 'ok' ? palette.ink : c.v === 'alarm' ? palette.on : palette.ink3;
+        ctx.globalAlpha = c.fade * (c.v === 'alarm' && !reduced ? pulse : 1);
+        ctx.strokeStyle = col; ctx.lineWidth = (c.v === 'alarm' ? 2.5 : 1.5) * dpr;
+        if (c.v === 'unk') ctx.setLineDash([3 * dpr, 3 * dpr]);
+        ctx.beginPath(); ctx.arc(x, y, GATE * R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = col; ctx.textAlign = 'left';
+        ctx.fillText(`${c.id} · FL${String(c.fl).padStart(3, '0')}${c.ghost ? ' ' + tr('(fake)', '(faux)') : ''}`, x + GATE * R + 4 * dpr, y - 4 * dpr);
+        ctx.globalAlpha = 1;
+      }
+      // the checker's list
+      const names = { ok: tr('claimed and seen', 'annoncé et vu'), alarm: tr('claimed, not seen', 'annoncé, pas vu'), unk: tr('unverifiable', 'non vérifiable') };
+      const lx = side ? cx + R + 40 * dpr : 14 * dpr, ly0 = side ? cy - R + 6 * dpr : cy + R + 46 * dpr;
+      const lw = side ? W - lx - 14 * dpr : W - 28 * dpr, rowH = 22 * dpr;
+      ctx.textAlign = 'left'; ctx.fillStyle = palette.ink3;
+      ctx.fillText(tr('CHECKER · ONE VERDICT PER BROADCAST', 'VÉRIFICATEUR · UN VERDICT PAR ANNONCE'), lx, ly0);
+      const rows = [...claims].sort((a, b) => a.id.localeCompare(b.id));
+      const extra = dets.filter(d => !d.used).length;
+      rows.forEach((c, i) => {
+        const y = ly0 + (i + 1) * rowH, col = c.v === 'ok' ? palette.ink : c.v === 'alarm' ? palette.on : palette.ink3;
+        ctx.strokeStyle = palette.line; ctx.lineWidth = dpr; ctx.beginPath(); ctx.moveTo(lx, y + 7 * dpr); ctx.lineTo(lx + lw, y + 7 * dpr); ctx.stroke();
+        ctx.fillStyle = c.hit ? palette.on : palette.ink; ctx.fillText(`${c.id} · FL${String(c.fl).padStart(3, '0')}${c.hit ? '  ' + tr('attacked', 'attaqué') : ''}`, lx, y);
+        ctx.fillStyle = col; ctx.textAlign = 'right'; ctx.fillText(names[c.v], lx + lw, y); ctx.textAlign = 'left';
+      });
+      if (extra) { const y = ly0 + (rows.length + 1) * rowH; ctx.fillStyle = palette.off; ctx.fillText(tr('no broadcast', 'sans annonce'), lx, y); ctx.textAlign = 'right'; ctx.fillText(tr('seen, not claimed', 'vu, pas annoncé'), lx + lw, y); ctx.textAlign = 'left'; }
+      // counts above the canvas
+      const n = { ok: 0, alarm: 0, unk: 0 }; claims.forEach(c => n[c.v]++);
+      const key = `${n.ok}|${n.alarm}|${extra}|${n.unk}`;
+      if (key !== lastCounts) {
+        lastCounts = key;
+        out('ok').textContent = n.ok; out('alarm').textContent = n.alarm; out('unclaimed').textContent = extra; out('unk').textContent = n.unk;
+        out('cov').textContent = tr(`checkable: ${claims.length - n.unk} of ${claims.length} broadcasts`, `vérifiables : ${claims.length - n.unk} sur ${claims.length}`);
+      }
+    }
+    if (reduced) { draw(); addEventListener('resize', draw); new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    else runWhenVisible(cv, (time, dt) => { clock += dt / 1000; draw(); });
+  })();
+
+
   /* ---------- Camera T-1: rotating 3D model next to the title ----------
      The case is rebuilt in code from the current CAD screenshots and drawing
      (rounded body, grip with finger swoop, two-step lens, knurled dial, top
@@ -967,8 +1142,9 @@
   const floatingBtn = $('#floating-next-btn');
   const floatingLabel = $('#floating-next-label');
   const flowSections = [
-    { id: 'top', nextId: 't1', label: 'Camera T-1' },
-    { id: 'work', nextId: 't1', label: 'Camera T-1' },
+    { id: 'top', nextId: 'sky', label: 'SkyMonitor' },
+    { id: 'work', nextId: 'sky', label: 'SkyMonitor' },
+    { id: 'sky', nextId: 't1', label: 'Camera T-1' },
     { id: 't1', nextId: 'r2e', label: 'Raw2Event' },
     { id: 'r2e', nextId: 'lab', label: tr('Lab', 'Labo') },
     { id: 'lab', nextId: 'about', label: tr('About', 'À propos') },
@@ -996,7 +1172,7 @@
   }
 
   floatingBtn?.addEventListener('click', () => {
-    const targetId = floatingBtn.dataset.target || 't1';
+    const targetId = floatingBtn.dataset.target || 'sky';
     const targetEl = document.getElementById(targetId);
     if (targetEl) {
       targetEl.scrollIntoView({ behavior: 'smooth' });
